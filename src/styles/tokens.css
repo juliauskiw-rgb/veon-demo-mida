@@ -5,6 +5,8 @@
 /* Hallmark · waive 7b · --color-bg: #FFFFFF in tokens.css · approved concept (design/concept.md §4 Look): the page is the white thermal paper MIDA itself supplies; the field blue #173F80 carries the tint */
 /* Hallmark · answer F4 · two filled recipes are one role on two surfaces: .btn on paper, .btn--light on the blue field (concept §8.11 Кнопки); each screen has one */
 /* Hallmark · answer 54 · each section is labelled by the <h2> rendered inside SectionHead.astro (static scan sees only the component tag) */
+/* Hallmark · waive 39b · .btn min-height 56px, the hero call button is two lines (label + number) · concept §8.11 sets buttons at 48–56px; the call button carries the full phone number */
+/* Hallmark · waive 44c · hero ends at the isoline, MIDAS 6/12 stands on it below the text · approved concept §8.2: the device sits on the blue/white boundary and the first channel shows above the fold */
 /* Hallmark · answer 49 · two-line action buttons (label + phone number) wrap by design; the number itself is nowrap */
 /* Client design tokens: from design/concept.md (veon-concept: colors, fonts). Breakpoints (literal in media queries): 480 / 768 / 1024 / 1180. */
 :root {

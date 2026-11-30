@@ -114,6 +114,9 @@ import { NAV, NOTE, PHONES, EMAIL, mailto } from "../data/site";
     .site-nav, .site-header__phones { display: flex; }
     .site-header__menu, .menu-panel { display: none; }
   }
+  @media (min-width: 1180px) and (max-width: 1299.98px) {
+    .site-header__phone--small { display: none; }
+  }
   @media (prefers-reduced-motion: reduce) {
     .site-nav a::after, .site-header__menu-icon span { transition: none; }
   }

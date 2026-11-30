@@ -13,8 +13,8 @@ import Footer from "../components/Footer.astro";
 import BottomBar from "../components/BottomBar.astro";
 import { PHONES, EMAIL, ADDRESS } from "../data/site";
 
-const title = "Апаратура функціональної діагностики — MIDA, Київ | ЕКГ, Холтер, спірометри";
-const description = "Розробка і постачання апаратури функціональної діагностики з 1992 року: електрокардіографи, Холтер, спірометри, витратні матеріали, сервіс. Запит ціни — у відділі обладнання.";
+const title = "Апаратура функціональної діагностики — MIDA, Київ";
+const description = "MIDA: розробка і постачання апаратури функціональної діагностики з 1992 року. ЕКГ, Холтер, спірометри, витратні матеріали, сервіс.";
 const h1 = "Розробляємо й постачаємо апаратуру функціональної діагностики з 1992 року";
 
 const jsonLd = {
@@ -32,7 +32,7 @@ const jsonLd = {
   ],
 };
 ---
-<Base lang="uk" title={title} description={description} mainRec="W-R002,W-R008">
+<Base lang="uk" title={title} description={description} mainRec="W-R002,W-R008,SEO-R003">
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
   <Header slot="header" />
   <Hero h1={h1} />

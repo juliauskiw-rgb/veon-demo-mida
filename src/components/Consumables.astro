@@ -1,12 +1,15 @@
 ---
-import SectionHead from "./SectionHead.astro";
+import Isoline from "./Isoline.astro";
 import FutureLink from "./FutureLink.astro";
 import { NOTE, PHONES } from "../data/site";
 ---
 <section id="consumables" class="cons section" aria-labelledby="consumables-title">
   <div class="container cons__grid">
     <div class="cons__main">
-      <SectionHead id="consumables-title" title="Витратні матеріали" />
+      <header class="sec-head">
+      <Isoline hair record />
+      <h2 id="consumables-title" tabindex="-1">Витратні матеріали</h2>
+    </header>
       <p class="cons__words">Гелі, термопапір, електроди</p>
       <p class="cons__note">Гелі для ЕКГ, ЕЕГ та УЗД, термопапір і електроди.</p>
     </div>
@@ -15,7 +18,7 @@ import { NOTE, PHONES } from "../data/site";
         <li>Доставка в будь-який регіон України.</li>
         <li>Самовивіз у Києві: за попередньою домовленістю.</li>
       </ul>
-      <a class="btn cons__order" href={`tel:${PHONES.consumables.tel}`}>
+      <a class="btn btn--nowrap cons__order" href={`tel:${PHONES.consumables.tel}`}>
         <span>Замовити витратні</span>
         <span class="num">{PHONES.consumables.display}</span>
       </a>

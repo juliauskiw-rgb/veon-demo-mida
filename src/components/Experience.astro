@@ -6,7 +6,7 @@ import { NOTE } from "../data/site";
 
 const events = [
   { mark: "1992", when: "грудень 1992", text: "Заснування MIDA: розробка і постачання техніки для діагностики серцево-судинної системи і зовнішнього дихання." },
-  { mark: "2002–2013", when: "2002–2013", text: "Співпраця зі Schiller (Швейцарія)." },
+  { mark: "2002", when: "2002–2013", text: "Співпраця зі Schiller (Швейцарія)." },
   { mark: "2013", when: "з кінця 2013", text: "ЕКГ-лінійка Mortara Instrument (США)." },
   { mark: "Співпраця", when: "", text: "З фахівцями ННЦ «Інститут кардіології ім. М. Д. Стражеска» та кафедри внутрішньої медицини НМУ ім. О. О. Богомольця." },
 ];
@@ -61,6 +61,6 @@ const brands = ["MIR", "M4Medical", "MedCaptain", "Ceracarta", "Leonhard Lang", 
     .exp__event::before { display: none; }
     .exp__event :global(.exp__iso) { display: flex; margin-block: var(--s-16) var(--s-8); }
     .exp__mark { font-size: var(--fs-h2); }
-    .exp__mark--word { font-size: var(--fs-h2); }
+    .exp__mark--word { font-size: calc(var(--fs-h2) * 0.82); }
   }
 </style>

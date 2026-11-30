@@ -1,11 +1,14 @@
 ---
-import SectionHead from "./SectionHead.astro";
+import Isoline from "./Isoline.astro";
 import { PHONES, mailto, SERVICE_BODY } from "../data/site";
 const works = ["Гарантійний і післягарантійний ремонт", "Пусконалагодження", "Обслуговування", "Ремонт УЗ-датчиків", "Навчання медперсоналу"];
 ---
 <section id="service" class="service section" aria-labelledby="service-title">
   <div class="container">
-    <SectionHead id="service-title" title="Сервіс" />
+    <header class="sec-head">
+      <Isoline hair record />
+      <h2 id="service-title" tabindex="-1">Сервіс</h2>
+    </header>
     <div class="service__grid">
       <ul class="service__list">
         {works.map((w) => <li>{w}</li>)}
@@ -14,7 +17,7 @@ const works = ["Гарантійний і післягарантійний ре�
         <p class="service__dept">Замовлення, відвантаження, ремонт, сервіс</p>
         <a class="dial service__dial" href={`tel:${PHONES.service.tel}`}><span class="num">{PHONES.service.display}</span><span class="visually-hidden"> (подзвонити в сервіс)</span></a>
         <p class="service__hint">Опишіть апарат і несправність у листі, так менеджер підготується до розмови.</p>
-        <a class="btn" href={mailto("Сервіс / ремонт", SERVICE_BODY)}>Написати: сервіс і ремонт</a>
+        <a class="btn btn--nowrap" href={mailto("Сервіс / ремонт", SERVICE_BODY)}>Написати в сервіс</a>
       </aside>
     </div>
   </div>

@@ -1,7 +1,7 @@
 ---
 import { Picture } from "astro:assets";
 import type { ImageMetadata } from "astro";
-import SectionHead from "./SectionHead.astro";
+import Isoline from "./Isoline.astro";
 import FutureLink from "./FutureLink.astro";
 import Placeholder from "./Placeholder.astro";
 import { NOTE, PHONES } from "../data/site";
@@ -30,7 +30,11 @@ const more = "УЗД-сканери, монітори пацієнта, капн
 ---
 <section id="diagnostics" class="diag section" aria-labelledby="diagnostics-title">
   <div class="container">
-    <SectionHead id="diagnostics-title" title="Функціональна діагностика" lead="Головне в каталозі MIDA: апаратура для обстеження серця, судин, дихання і нервової системи." />
+    <header class="sec-head">
+      <Isoline hair record />
+      <h2 id="diagnostics-title" tabindex="-1">Функціональна діагностика</h2>
+      <p>Головне в каталозі MIDA: апаратура для обстеження серця, судин, дихання і нервової системи.</p>
+    </header>
     <div class="diag__body" data-index>
       <ol class="diag__list">
         {groups.map((g, i) => (
@@ -59,7 +63,7 @@ const more = "УЗД-сканери, монітори пацієнта, капн
     <div class="diag__foot">
       <p class="diag__more"><strong>Також постачаємо:</strong> {more}.</p>
       <p class="diag__count">365 позицій у каталозі.</p>
-      <a class="btn btn--ghost diag__ask" href={`tel:${PHONES.equipment.tel}`}>
+      <a class="btn btn--ghost btn--nowrap diag__ask" href={`tel:${PHONES.equipment.tel}`}>
         <span>Не знайшли потрібне? Запитайте</span>
         <span class="num">{PHONES.equipment.display}</span>
       </a>
@@ -93,15 +97,16 @@ const more = "УЗД-сканери, монітори пацієнта, капн
 
   @media (min-width: 1024px) {
     .diag__body { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: start; }
-    .diag__list { grid-column: 1 / span 8; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gutter); border-top: 0; }
+    .diag__list { grid-column: 1 / span 9; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--gutter); border-top: 0; }
     .diag__item { border-top: var(--hair) solid var(--color-line); border-bottom: 0; }
-    .diag__item:nth-last-child(-n + 2) { border-bottom: var(--hair) solid var(--color-line); }
+    .diag__item:nth-last-child(-n + 3) { border-bottom: var(--hair) solid var(--color-line); }
     .diag__thumb { display: none; }
     .diag__no { display: inline; }
     .diag__item :global(.diag__link) { min-height: var(--s-80); align-items: baseline; padding-top: var(--s-24); }
     .diag__item:hover .diag__name, .diag__item:focus-within .diag__name, .diag__item.is-active .diag__name { transform: translateX(var(--s-4)); }
     .diag__item.is-active .diag__name { color: var(--color-action); }
-    .diag__preview { display: grid; grid-column: 9 / -1; position: sticky; top: calc(var(--header-h) + var(--s-24)); }
+    .diag__name { font-size: clamp(1.0625rem, 0.3rem + 1.1vw, 1.25rem); font-stretch: 72%; }
+    .diag__preview { display: grid; grid-column: 10 / -1; position: sticky; top: calc(var(--header-h) + var(--s-24)); }
     .diag__shot {
       grid-area: 1 / 1; display: grid; gap: var(--s-12);
       transition: opacity var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out);

@@ -54,6 +54,7 @@ html { scrollbar-color: var(--color-line) var(--color-bg); }
 .btn--ghost { background: transparent; color: var(--color-action); border-color: var(--color-action); }
 .btn--ghost:hover { background: var(--color-action); color: var(--color-bg); }
 .btn .num { font-size: var(--fs-18); }
+@media (min-width: 1180px) { .btn--nowrap { white-space: nowrap; flex-wrap: nowrap !important; } }
 
 /* Text link: a hairline underline at rest, an isoline grows from the impulse on hover/focus (motion 4). */
 .tlink {
@@ -77,6 +78,8 @@ html { scrollbar-color: var(--color-line) var(--color-bg); }
 /* FutureLink — calm inactive state that belongs to the design. */
 .future-link { color: inherit; gap: var(--s-8); }
 .future-link:focus-visible { outline-offset: 4px; }
+/* Touch: a tap focuses the item, so the note shows on :focus and while pressed. */
+.future-link:focus .future-link__note[aria-hidden="true"], .future-link:active .future-link__note[aria-hidden="true"] { opacity: 1; }
 .future-link__note[aria-hidden="true"] { font-family: var(--font-body); font-weight: 500; font-size: var(--fs-14); background: var(--color-text); color: var(--color-bg); transition: opacity var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out); }
 .on-field .future-link__note[aria-hidden="true"] { background: var(--color-bg); color: var(--color-field); }
 
