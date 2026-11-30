@@ -22,8 +22,8 @@ const { lang, title, description, canonical, mainRec } = Astro.props;
     <meta property="og:locale" content="uk_UA" />
     <meta name="robots" content="noindex" />
     <meta name="theme-color" content="#173F80" />
-    <link rel="icon" href="/favicon-32.jpg" type="image/jpeg" sizes="32x32" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.jpg" />
+    <link rel="icon" href={`${import.meta.env.BASE_URL}favicon-32.jpg`} type="image/jpeg" sizes="32x32" />
+    <link rel="apple-touch-icon" href={`${import.meta.env.BASE_URL}apple-touch-icon.jpg`} />
     <link rel="preload" href={displayFont} as="font" type="font/woff2" crossorigin />
     <slot name="head" />
   </head>

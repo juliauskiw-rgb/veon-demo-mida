@@ -6,11 +6,11 @@ import { PHONES } from "../data/site";
 <Base lang="uk" title="Сторінку не знайдено — MIDA" description="Сторінку не знайдено.">
   <section class="nf on-field">
     <div class="container nf__inner">
-      <a class="nf__logo" href="/"><img src="/mida-logo-white.png" width="300" height="46" alt="MIDA — на головну" /></a>
+      <a class="nf__logo" href={import.meta.env.BASE_URL}><img src={`${import.meta.env.BASE_URL}mida-logo-white.png`} width="300" height="46" alt="MIDA — на головну" /></a>
       <h1>Сторінку не знайдено</h1>
       <p>Запис обірвався. Поверніться на головну або зателефонуйте у відділ обладнання.</p>
       <div class="nf__actions">
-        <a class="btn btn--light" href="/">На головну</a>
+        <a class="btn btn--light" href={import.meta.env.BASE_URL}>На головну</a>
         <a class="tlink" href={`tel:${PHONES.equipment.tel}`}><span class="num">{PHONES.equipment.display}</span></a>
       </div>
       <Isoline variant="signal" />
