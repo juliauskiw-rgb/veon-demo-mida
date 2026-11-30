@@ -1,0 +1,66 @@
+---
+import SectionHead from "./SectionHead.astro";
+import Isoline from "./Isoline.astro";
+import FutureLink from "./FutureLink.astro";
+import { NOTE } from "../data/site";
+
+const events = [
+  { mark: "1992", when: "грудень 1992", text: "Заснування MIDA: розробка і постачання техніки для діагностики серцево-судинної системи і зовнішнього дихання." },
+  { mark: "2002–2013", when: "2002–2013", text: "Співпраця зі Schiller (Швейцарія)." },
+  { mark: "2013", when: "з кінця 2013", text: "ЕКГ-лінійка Mortara Instrument (США)." },
+  { mark: "Співпраця", when: "", text: "З фахівцями ННЦ «Інститут кардіології ім. М. Д. Стражеска» та кафедри внутрішньої медицини НМУ ім. О. О. Богомольця." },
+];
+const brands = ["MIR", "M4Medical", "MedCaptain", "Ceracarta", "Leonhard Lang", "Vistar(med)"];
+---
+<section id="experience" class="exp section on-field" aria-labelledby="experience-title">
+  <div class="container">
+    <SectionHead id="experience-title" title="Досвід і партнери" signal />
+    <ol class="exp__line">
+      {events.map((e, i) => (
+        <li class="exp__event" style={`--i:${i}`}>
+          <p class:list={["exp__mark", { num: i < 3, "exp__mark--word": i === 3 }]}>{e.mark}</p>
+          <Isoline variant="signal" class="exp__iso" record />
+          {e.when && e.when !== e.mark && <p class="exp__when">{e.when}</p>}
+          <p class="exp__text">{e.text}</p>
+        </li>
+      ))}
+    </ol>
+    <div class="exp__brands">
+      <h3 class="exp__brands-title">Бренди в каталозі MIDA</h3>
+      <ul class="exp__brand-list">
+        <li>власні розробки MIDA</li>
+        {brands.map((b) => <li>{b}</li>)}
+      </ul>
+      <FutureLink note={NOTE} class="exp__about">Про компанію</FutureLink>
+    </div>
+  </div>
+</section>
+
+<style>
+  .exp__line { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-40); border-left: var(--line-w) solid var(--color-signal); padding-left: var(--s-24); }
+  .exp__event { position: relative; display: grid; gap: var(--s-8); }
+  .exp__event::before {
+    content: ""; position: absolute; left: calc(var(--s-24) * -1 - var(--line-w)); top: var(--s-12);
+    width: var(--impulse-w); height: var(--impulse-h);
+    border: var(--line-w) solid var(--color-signal); border-left: 0;
+  }
+  .exp__event :global(.exp__iso) { display: none; }
+  .exp__mark { font-size: var(--fs-h2); color: var(--color-on-field); }
+  .exp__mark--word { font-family: var(--font-display); font-weight: 600; font-stretch: 100%; line-height: 1; }
+  .exp__when { color: var(--color-focus-dark); font-size: var(--fs-16); }
+  .exp__text { color: var(--color-on-field-2); max-width: 40ch; }
+
+  .exp__brands { display: grid; gap: var(--s-16); justify-items: start; margin-top: var(--s-64); padding-top: var(--s-32); border-top: var(--hair) solid var(--color-action); }
+  .exp__brands-title { font-family: var(--font-body); font-size: var(--fs-16); font-weight: 600; color: var(--color-focus-dark); }
+  .exp__brand-list { display: flex; flex-wrap: wrap; gap: var(--s-8) var(--s-32); font-family: var(--font-display); font-size: var(--fs-24); font-weight: 500; }
+  .exp__brands :global(.exp__about) { min-height: var(--s-48); color: var(--color-on-field); font-weight: 600; text-decoration: underline; text-decoration-color: var(--color-focus-dark); text-underline-offset: var(--s-4); }
+
+  @media (min-width: 1024px) {
+    .exp__line { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; border-left: 0; padding-left: 0; }
+    .exp__event { padding-right: var(--gutter); grid-template-rows: auto auto auto 1fr; align-content: start; }
+    .exp__event::before { display: none; }
+    .exp__event :global(.exp__iso) { display: flex; margin-block: var(--s-16) var(--s-8); }
+    .exp__mark { font-size: var(--fs-h2); }
+    .exp__mark--word { font-size: var(--fs-h2); }
+  }
+</style>

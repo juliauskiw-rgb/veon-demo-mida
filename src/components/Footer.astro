@@ -1,0 +1,56 @@
+---
+import FutureLink from "./FutureLink.astro";
+import { NAV, NOTE, FUTURE_PAGES, PHONES, EMAIL, mailto } from "../data/site";
+const channels = [
+  { label: "Обладнання", text: PHONES.equipment.display, href: `tel:${PHONES.equipment.tel}` },
+  { label: "Витратні", text: PHONES.consumables.display, href: `tel:${PHONES.consumables.tel}` },
+  { label: "Сервіс", text: PHONES.service.display, href: `tel:${PHONES.service.tel}` },
+  { label: "Пошта", text: EMAIL, href: mailto("Запит ціни") },
+];
+---
+<footer class="site-footer on-field">
+  <div class="container site-footer__inner">
+    <div class="site-footer__top">
+      <a class="site-footer__logo" href="#top" aria-label="MIDA, на початок сторінки">
+        <img src="/mida-logo-white.png" width="300" height="46" alt="MIDA, медична інформаційно-діагностична апаратура" decoding="async" />
+      </a>
+      <ul class="site-footer__channels" aria-label="Канали відділів">
+        {channels.map((c) => (
+          <li><span class="site-footer__label">{c.label}</span><a class="dial" href={c.href}><span class:list={[{ num: c.label !== "Пошта" }]}>{c.text}</span></a></li>
+        ))}
+      </ul>
+    </div>
+    <div class="site-footer__nav">
+      <nav aria-label="Розділи сторінки (підвал)">
+        <ul>{NAV.map((n) => <li><a class="tlink" href={n.href}>{n.label}</a></li>)}</ul>
+      </nav>
+      <ul class="site-footer__future" aria-label="Сторінки сайту">
+        {FUTURE_PAGES.map((p) => <li><FutureLink note={NOTE}>{p}</FutureLink></li>)}
+      </ul>
+    </div>
+    <p class="site-footer__copy">© MIDA, з 1992 року</p>
+  </div>
+</footer>
+
+<style>
+  .site-footer { padding-block: var(--s-64) var(--s-40); }
+  .site-footer__inner { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-40); }
+  .site-footer__top { display: grid; gap: var(--s-32); }
+  .site-footer__logo { justify-self: start; border-radius: var(--radius); }
+  .site-footer__logo img { width: auto; height: var(--s-40); }
+  .site-footer__channels { display: grid; gap: var(--s-16); grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); }
+  .site-footer__channels li { display: grid; gap: var(--s-4); align-content: start; }
+  .site-footer__label { font-size: var(--fs-14); color: var(--color-focus-dark); }
+  .site-footer__channels .dial { justify-self: start; display: inline-flex; align-items: center; min-height: var(--s-48); color: var(--color-on-field); font-weight: 600; overflow-wrap: anywhere; }
+  .site-footer__channels .num { font-size: var(--fs-18); }
+  .site-footer__nav { display: grid; gap: var(--s-24); padding-top: var(--s-32); border-top: var(--hair) solid var(--color-action); }
+  .site-footer__nav ul, .site-footer__future { display: flex; flex-wrap: wrap; gap: var(--s-8) var(--s-24); }
+  .site-footer__nav .tlink { font-size: var(--fs-16); }
+  .site-footer__future :global(.future-link) { min-height: var(--s-40); color: var(--color-on-field-2); font-size: var(--fs-16); }
+  .site-footer__copy { color: var(--color-on-field-2); font-size: var(--fs-14); }
+  @media (min-width: 1024px) {
+    .site-footer__top { grid-template-columns: auto minmax(0, 1fr); align-items: center; column-gap: var(--s-64); }
+    .site-footer__channels { grid-template-columns: repeat(4, max-content); justify-content: end; column-gap: var(--s-40); }
+    .site-footer__channels .dial { overflow-wrap: normal; }
+  }
+</style>

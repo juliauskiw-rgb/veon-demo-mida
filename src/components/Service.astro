@@ -1,0 +1,43 @@
+---
+import SectionHead from "./SectionHead.astro";
+import { PHONES, mailto, SERVICE_BODY } from "../data/site";
+const works = ["Гарантійний і післягарантійний ремонт", "Пусконалагодження", "Обслуговування", "Ремонт УЗ-датчиків", "Навчання медперсоналу"];
+---
+<section id="service" class="service section" aria-labelledby="service-title">
+  <div class="container">
+    <SectionHead id="service-title" title="Сервіс" />
+    <div class="service__grid">
+      <ul class="service__list">
+        {works.map((w) => <li>{w}</li>)}
+      </ul>
+      <aside class="service__channel" aria-label="Сервісний менеджер">
+        <p class="service__dept">Замовлення, відвантаження, ремонт, сервіс</p>
+        <a class="dial service__dial" href={`tel:${PHONES.service.tel}`}><span class="num">{PHONES.service.display}</span><span class="visually-hidden"> (подзвонити в сервіс)</span></a>
+        <p class="service__hint">Опишіть апарат і несправність у листі, так менеджер підготується до розмови.</p>
+        <a class="btn" href={mailto("Сервіс / ремонт", SERVICE_BODY)}>Написати: сервіс і ремонт</a>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<style>
+  .service { background: var(--color-surface); }
+  .service__grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-48); }
+  .service__list { display: grid; border-top: var(--hair) solid var(--color-line); }
+  .service__list li { padding-block: var(--s-16); border-bottom: var(--hair) solid var(--color-line); font-family: var(--font-display); font-weight: 500; font-size: var(--fs-index); line-height: var(--lh-head); hyphens: auto; overflow-wrap: break-word; }
+  .service__channel { display: grid; gap: var(--s-16); justify-items: start; align-content: start; padding: var(--s-32) var(--s-24); background: var(--color-bg); border-top: var(--line-w) solid var(--color-field); }
+  .service__dept { font-size: var(--fs-16); font-weight: 600; color: var(--color-text-2); }
+  .service__dial { color: var(--color-text); min-height: var(--touch); }
+  .service__dial .num { font-size: var(--fs-number); }
+  .service__hint { color: var(--color-text-2); font-size: var(--fs-16); max-width: 40ch; }
+
+  @media (min-width: 1024px) {
+    .service__grid { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); }
+    .service__list { grid-column: 1 / span 6; }
+    .service__channel { grid-column: 7 / span 6; padding: var(--s-40); }
+  }
+  @media (min-width: 1280px) {
+    .service__list { grid-column: 1 / span 7; }
+    .service__channel { grid-column: 8 / span 5; }
+  }
+</style>

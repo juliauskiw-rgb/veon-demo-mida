@@ -1,0 +1,46 @@
+---
+import SectionHead from "./SectionHead.astro";
+import FutureLink from "./FutureLink.astro";
+import { NOTE, PHONES } from "../data/site";
+---
+<section id="consumables" class="cons section" aria-labelledby="consumables-title">
+  <div class="container cons__grid">
+    <div class="cons__main">
+      <SectionHead id="consumables-title" title="Витратні матеріали" />
+      <p class="cons__words">Гелі, термопапір, електроди</p>
+      <p class="cons__note">Гелі для ЕКГ, ЕЕГ та УЗД, термопапір і електроди.</p>
+    </div>
+    <div class="cons__side">
+      <ul class="cons__facts">
+        <li>Доставка в будь-який регіон України.</li>
+        <li>Самовивіз у Києві: за попередньою домовленістю.</li>
+      </ul>
+      <a class="btn cons__order" href={`tel:${PHONES.consumables.tel}`}>
+        <span>Замовити витратні</span>
+        <span class="num">{PHONES.consumables.display}</span>
+      </a>
+      <FutureLink note={NOTE} class="cons__catalog">Каталог витратних</FutureLink>
+    </div>
+  </div>
+</section>
+
+<style>
+  .cons { padding-block: var(--s-64); }
+  .cons__grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-40); }
+  .cons__main :global(.sec-head) { margin-bottom: var(--s-24); }
+  .cons__words { max-width: 16ch; overflow-wrap: break-word; min-width: 0; font-family: var(--font-display); font-weight: 600; font-size: clamp(2rem, 1.2rem + 3.2vw, 4rem); font-stretch: 100%; line-height: 1.05; }
+  .cons__note { margin-top: var(--s-16); color: var(--color-text-2); }
+  .cons__side { display: grid; gap: var(--s-24); justify-items: start; align-content: end; }
+  .cons__facts { display: grid; gap: var(--s-8); }
+  .cons__facts li { padding-left: var(--s-24); position: relative; }
+  .cons__facts li::before { content: ""; position: absolute; left: 0; top: 0.7em; width: var(--s-12); height: var(--line-w); background: var(--color-action); }
+  .cons__order { flex-wrap: wrap; }
+  .cons :global(.cons__catalog) { min-height: var(--s-48); color: var(--color-text-2); font-weight: 600; text-decoration: underline; text-decoration-color: var(--color-line); text-underline-offset: var(--s-4); }
+
+  @media (min-width: 1024px) {
+    .cons { padding-block: var(--s-96); }
+    .cons__grid { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: end; }
+    .cons__main { grid-column: 1 / span 8; }
+    .cons__side { grid-column: 9 / span 4; }
+  }
+</style>

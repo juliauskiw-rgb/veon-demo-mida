@@ -1,0 +1,66 @@
+---
+import SectionHead from "./SectionHead.astro";
+import Isoline from "./Isoline.astro";
+import { CHANNELS } from "../data/site";
+---
+<section id="tasks" class="tasks section" aria-labelledby="tasks-title">
+  <div class="container">
+    <div class="tasks__head">
+      <SectionHead id="tasks-title" title="З чим ви звертаєтесь" lead="У кожного відділу свій номер. Оберіть канал — і ви одразу говорите з тими, хто веде ваше питання." />
+    </div>
+    <ol class="channels">
+      {CHANNELS.map((c, i) => (
+        <li class="channel" style={`--i:${i}`}>
+          <Isoline hair record />
+          <div class="channel__row">
+            <h3 class="channel__name">{c.name}</h3>
+            <div class="channel__main">
+              <a class:list={["dial", "channel__dial", { "channel__dial--mail": c.kind === "mail" }]} href={c.href}>
+                {c.kind === "tel" ? <span class="num">{c.primary}</span> : <span class="channel__mail">{c.primary}</span>}
+                <span class="visually-hidden">{c.kind === "tel" ? `(подзвонити: ${c.name.toLowerCase()})` : "(написати лист)"}</span>
+              </a>
+              {c.reserve && (
+                <p class="channel__reserve">
+                  Резервний: {c.reserve.map((r) => <a class="tlink" href={`tel:${r.tel}`}>{r.display}</a>)}
+                </p>
+              )}
+              <p class="channel__hint">{c.hint}</p>
+            </div>
+            <a class="tlink channel__more" href={c.anchor}>Детальніше: {c.anchorLabel.toLowerCase()}</a>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<style>
+  .tasks { padding-top: var(--s-48); }
+  .tasks__head :global(.sec-head > .iso) { display: none; }
+  .channels { display: grid; }
+  .channel { display: grid; gap: var(--s-24); padding-block: var(--s-24) var(--s-32); }
+  .channel__row { display: grid; gap: var(--s-12); }
+  .channel__name { font-size: var(--fs-h3); font-stretch: 100%; }
+  .channel__main { display: grid; gap: var(--s-8); justify-items: start; }
+  .channel__dial { display: inline-flex; align-items: center; min-height: var(--touch); color: var(--color-text); }
+  .channel__dial .num { font-size: var(--fs-number); }
+  .channel__mail { font-family: var(--font-display); font-weight: 600; font-size: var(--fs-24); overflow-wrap: anywhere; }
+  .channel__reserve { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--s-8); color: var(--color-text-2); font-size: var(--fs-14); }
+  .channel__reserve .tlink { font-variant-numeric: tabular-nums; }
+  .channel__hint { max-width: 52ch; color: var(--color-text-2); font-size: var(--fs-16); }
+  .channel__more { justify-self: start; font-size: var(--fs-16); }
+
+  @media (min-width: 768px) {
+    .tasks__head { max-width: calc((100% - 11 * var(--gutter)) / 12 * 8 + 7 * var(--gutter)); }
+    .channel__row { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: start; }
+    .channel__name { grid-column: 1 / span 4; padding-top: var(--s-12); }
+    .channel__main { grid-column: 5 / span 8; }
+    .channel__more { grid-column: 5 / span 8; }
+  }
+  @media (min-width: 1024px) {
+    .channel { padding-block: var(--s-24) var(--s-40); }
+    .channel__name { grid-column: 1 / span 3; }
+    .channel__main { grid-column: 4 / span 6; }
+    .channel__more { grid-column: 10 / span 3; justify-self: end; margin-top: var(--s-12); }
+  }
+</style>

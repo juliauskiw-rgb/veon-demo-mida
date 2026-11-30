@@ -1,0 +1,9 @@
+---
+// ECG isoline with the 1 mV calibration impulse at its start (the page's single recurring sign).
+interface Props { variant?: "line" | "signal"; hair?: boolean; short?: boolean; class?: string; record?: boolean; }
+const { variant = "line", hair = false, short = false, class: cls, record = false } = Astro.props;
+---
+<span class:list={["iso", { "iso--signal": variant === "signal", "iso--hair": hair, "iso--short": short }, cls]} data-record={record ? "" : undefined} aria-hidden="true">
+  <svg class="iso__pulse" viewBox="0 0 24 20" preserveAspectRatio="none" focusable="false"><path d="M0 19 H6 V1 H18 V19 H24" /></svg>
+  <span class="iso__line"></span>
+</span>

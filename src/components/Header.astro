@@ -1,0 +1,178 @@
+---
+import FutureLink from "./FutureLink.astro";
+import { NAV, NOTE, PHONES, EMAIL, mailto } from "../data/site";
+---
+<header class="site-header on-field" data-header>
+  <div class="container site-header__bar">
+    <a class="site-header__logo" href="#top" aria-label="MIDA, на початок сторінки">
+      <img src="/mida-logo-white.png" width="300" height="46" alt="MIDA, медична інформаційно-діагностична апаратура" decoding="async" />
+    </a>
+
+    <nav class="site-nav" aria-label="Розділи сторінки">
+      <ul>
+        {NAV.map((n) => <li><a href={n.href} data-nav>{n.label}</a></li>)}
+        <li><FutureLink note={NOTE} class="site-nav__future">Каталог</FutureLink></li>
+      </ul>
+    </nav>
+
+    <div class="site-header__phones">
+      <a class="site-header__phone" href={`tel:${PHONES.equipment.tel}`}>
+        <span class="num">{PHONES.equipment.display}</span>
+        <span class="site-header__label">Обладнання</span>
+      </a>
+      <a class="site-header__phone site-header__phone--small" href={`tel:${PHONES.consumables.tel}`}>
+        <span class="num">497-35-34</span>
+        <span class="site-header__label">Витратні</span>
+      </a>
+    </div>
+
+    <button class="site-header__menu" type="button" aria-expanded="false" aria-controls="menu-panel" data-menu-toggle>
+      <span class="site-header__menu-icon" aria-hidden="true"><span></span><span></span></span>
+      <span data-menu-label>Меню</span>
+    </button>
+  </div>
+
+  <div class="menu-panel on-field" id="menu-panel" data-menu-panel hidden>
+    <div class="container menu-panel__inner">
+      <nav aria-label="Меню">
+        <ul class="menu-panel__nav">
+          {NAV.map((n) => <li><a href={n.href} data-menu-link>{n.label}</a></li>)}
+          <li><FutureLink note={NOTE}>Каталог</FutureLink></li>
+          <li><FutureLink note={NOTE}>Про компанію</FutureLink></li>
+        </ul>
+      </nav>
+      <ul class="menu-panel__contacts">
+        <li><a class="dial" href={`tel:${PHONES.equipment.tel}`}><span class="menu-panel__dept">Обладнання</span><span class="num">{PHONES.equipment.display}</span></a></li>
+        <li><a class="dial" href={`tel:${PHONES.consumables.tel}`}><span class="menu-panel__dept">Витратні матеріали</span><span class="num">{PHONES.consumables.display}</span></a></li>
+        <li><a class="dial" href={`tel:${PHONES.service.tel}`}><span class="menu-panel__dept">Сервіс і ремонт</span><span class="num">{PHONES.service.display}</span></a></li>
+        <li><a class="dial" href={mailto("Запит ціни")}><span class="menu-panel__dept">Пошта</span><span class="menu-panel__mail">{EMAIL}</span></a></li>
+      </ul>
+    </div>
+  </div>
+</header>
+
+<style>
+  .site-header { position: sticky; top: 0; z-index: 50; }
+  .site-header__bar { display: flex; align-items: center; gap: var(--s-12); height: var(--header-h); }
+  .site-header__logo { display: block; flex: none; border-radius: var(--radius); }
+  .site-header__logo img { width: auto; height: clamp(1.5rem, 0.5rem + 5.5vw, 2rem); }
+  .site-nav { display: none; margin-inline: auto; }
+  .site-nav ul { display: flex; align-items: center; gap: var(--s-20); white-space: nowrap; }
+  .site-nav a, .site-nav :global(.future-link) {
+    position: relative; display: inline-flex; align-items: center; min-height: var(--s-48);
+    font-size: var(--fs-16); font-weight: 500; color: var(--color-on-field); text-decoration: none;
+  }
+  .site-nav a::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: var(--s-8); height: var(--line-w);
+    background: var(--color-signal); transform: scaleX(0); transform-origin: left center;
+    transition: transform var(--dur-fast) var(--ease-out);
+  }
+  .site-nav a:hover::after, .site-nav a:focus-visible::after, .site-nav a.is-active::after { transform: scaleX(1); }
+  .site-nav :global(.site-nav__future) { color: var(--color-on-field-2); }
+  .site-header__phones { display: none; align-items: center; gap: var(--s-24); }
+  .site-header__phone { display: grid; gap: var(--s-4); color: var(--color-on-field); text-decoration: none; }
+  .site-header__phone .num { font-size: var(--fs-18); }
+  .site-header__phone--small .num { font-size: var(--fs-16); color: var(--color-on-field-2); }
+  .site-header__label { font-size: var(--fs-14); line-height: 1.2; color: var(--color-focus-dark); }
+  .site-header__phone:hover .num { text-decoration: underline; text-decoration-color: var(--color-signal); text-decoration-thickness: var(--line-w); text-underline-offset: var(--s-4); }
+
+  .site-header__menu {
+    display: inline-flex; align-items: center; gap: var(--s-12); margin-left: auto;
+    min-height: var(--s-48); padding: 0 var(--s-16);
+    border: var(--hair) solid var(--color-on-field-2); border-radius: var(--radius);
+    background: transparent; color: var(--color-on-field); font: 600 var(--fs-16)/1 var(--font-body); cursor: pointer;
+    transition: background-color var(--dur-fast) var(--ease-out);
+  }
+  .site-header__menu:hover { background: var(--color-action); }
+  .site-header__menu:active { transform: translateY(1px); }
+  .site-header__menu-icon { display: grid; gap: var(--s-4); width: var(--s-16); }
+  .site-header__menu-icon span { display: block; height: var(--line-w); background: currentColor; transition: transform var(--dur-fast) var(--ease-out); }
+  .site-header__menu[aria-expanded="true"] .site-header__menu-icon span:first-child { transform: translateY(3px) rotate(45deg); }
+  .site-header__menu[aria-expanded="true"] .site-header__menu-icon span:last-child { transform: translateY(-3px) rotate(-45deg); }
+  :global(html:not(.js)) .site-header__menu { display: none; }
+
+  .menu-panel { position: fixed; inset: var(--header-h) 0 0 0; overflow-y: auto; border-top: var(--hair) solid var(--color-action); }
+  .menu-panel[hidden] { display: none; }
+  .menu-panel__inner { display: grid; gap: var(--s-40); padding-block: var(--s-32) var(--s-48); }
+  .menu-panel__nav { display: grid; }
+  .menu-panel__nav a, .menu-panel__nav :global(.future-link) {
+    display: flex; align-items: center; min-height: var(--touch);
+    border-bottom: var(--hair) solid var(--color-action);
+    font-family: var(--font-display); font-size: var(--fs-24); font-weight: 600; color: var(--color-on-field); text-decoration: none;
+  }
+  .menu-panel__nav :global(.future-link) { color: var(--color-on-field-2); }
+  .menu-panel__nav :global(.future-link__note) { left: auto; right: 0; top: 50%; transform: translateY(-50%); }
+  .menu-panel__contacts { display: grid; gap: var(--s-16); }
+  .menu-panel__contacts .dial { display: grid; gap: var(--s-4); min-height: var(--touch); }
+  .menu-panel__dept { font-size: var(--fs-14); color: var(--color-focus-dark); }
+  .menu-panel__contacts .num { font-size: var(--fs-32); }
+  .menu-panel__mail { font-size: var(--fs-18); font-weight: 600; }
+
+  @media (min-width: 1180px) {
+    .site-header__bar { gap: var(--s-32); }
+    .site-header__logo img { height: var(--s-32); }
+    .site-nav, .site-header__phones { display: flex; }
+    .site-header__menu, .menu-panel { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .site-nav a::after, .site-header__menu-icon span { transition: none; }
+  }
+</style>
+
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>("[data-menu-toggle]");
+  const panel = document.querySelector<HTMLElement>("[data-menu-panel]");
+  const label = document.querySelector<HTMLElement>("[data-menu-label]");
+  if (toggle && panel) {
+    const setOpen = (open: boolean, restoreFocus = true) => {
+      toggle.setAttribute("aria-expanded", String(open));
+      panel.hidden = !open;
+      document.documentElement.classList.toggle("menu-open", open);
+      if (label) label.textContent = open ? "Закрити" : "Меню";
+      if (open) panel.querySelector<HTMLElement>("a, [tabindex='0']")?.focus();
+      else if (restoreFocus) toggle.focus();
+    };
+    toggle.addEventListener("click", () => setOpen(toggle.getAttribute("aria-expanded") !== "true"));
+    document.addEventListener("keydown", (e) => {
+      if (panel.hidden) return;
+      if (e.key === "Escape") { setOpen(false); return; }
+      if (e.key !== "Tab") return;
+      // Focus trap: Tab cycles between the toggle and the panel while the menu is open.
+      const items = [toggle, ...Array.from(panel.querySelectorAll<HTMLElement>("a[href], [tabindex='0']"))];
+      const first = items[0], last = items[items.length - 1];
+      const active = document.activeElement as HTMLElement | null;
+      if (!active || !items.includes(active)) { e.preventDefault(); first.focus(); }
+      else if (e.shiftKey && active === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && active === last) { e.preventDefault(); first.focus(); }
+    });
+    panel.querySelectorAll<HTMLAnchorElement>("[data-menu-link]").forEach((a) => {
+      a.addEventListener("click", (e) => {
+        const target = document.querySelector<HTMLElement>(a.hash);
+        if (!target) return;
+        e.preventDefault();
+        setOpen(false, false);
+        target.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+        history.replaceState(null, "", a.hash);
+        target.querySelector<HTMLElement>("h2")?.focus({ preventScroll: true });
+      });
+    });
+    matchMedia("(min-width: 1180px)").addEventListener("change", (m) => { if (m.matches && !panel.hidden) setOpen(false, false); });
+  }
+
+  // Active anchor in the header while scrolling.
+  const links = Array.from(document.querySelectorAll<HTMLAnchorElement>("[data-nav]"));
+  const sections = links.map((l) => document.querySelector<HTMLElement>(l.hash)).filter((s): s is HTMLElement => !!s);
+  if ("IntersectionObserver" in window && sections.length) {
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) {
+        if (!e.isIntersecting) continue;
+        links.forEach((l) => {
+          const on = l.hash === `#${e.target.id}`;
+          l.classList.toggle("is-active", on);
+          if (on) l.setAttribute("aria-current", "location"); else l.removeAttribute("aria-current");
+        });
+      }
+    }, { rootMargin: "-45% 0px -50% 0px" });
+    sections.forEach((s) => io.observe(s));
+  }
+</script>

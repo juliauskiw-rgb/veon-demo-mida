@@ -1,0 +1,93 @@
+---
+import SectionHead from "./SectionHead.astro";
+import Isoline from "./Isoline.astro";
+import { PHONES, EMAIL, EMAIL_2, ADDRESS, mailto, DEALER_BODY } from "../data/site";
+import type { Phone } from "../data/site";
+
+interface Dept { name: string; note: string; phones?: Phone[]; mails?: { addr: string; href: string; note: string }[]; }
+const depts: Dept[] = [
+  { name: "Обладнання", note: "Запит ціни, підбір апаратури", phones: [PHONES.equipment, PHONES.equipment2] },
+  { name: "Витратні матеріали", note: "Гелі, термопапір, електроди", phones: [PHONES.consumables] },
+  { name: "Менеджери", note: "Замовлення, відвантаження, ремонт, сервіс", phones: [PHONES.service, ...PHONES.managers] },
+  { name: "Пошта", note: "Письмові запити", mails: [
+    { addr: EMAIL, href: mailto("Запит ціни"), note: "загальна" },
+    { addr: EMAIL_2, href: `mailto:${EMAIL_2}`, note: "друга адреса" },
+  ] },
+];
+---
+<section id="contacts" class="contacts section" data-rec="W-R006" aria-labelledby="contacts-title">
+  <div class="container">
+    <SectionHead id="contacts-title" title="Контакти відділів" />
+    <div class="contacts__grid">
+      <ol class="dir">
+        {depts.map((d, i) => (
+          <li class="dir__row" style={`--i:${i}`}>
+            <Isoline hair record />
+            <div class="dir__body">
+              <div class="dir__head">
+                <h3 class="dir__name">{d.name}</h3>
+                <p class="dir__note">{d.note}</p>
+              </div>
+              <ul class="dir__items">
+                {d.phones?.map((p, j) => (
+                  <li><a class:list={["dial", "dir__dial", { "dir__dial--main": j === 0 }]} href={`tel:${p.tel}`}><span class="num">{p.display}</span></a></li>
+                ))}
+                {d.mails?.map((m, j) => (
+                  <li class="dir__mail-item"><a class:list={["dial", "dir__mail", { "dir__dial--main": j === 0 }]} href={m.href}>{m.addr}</a><span class="dir__mail-note">{m.note}</span></li>
+                ))}
+              </ul>
+            </div>
+          </li>
+        ))}
+      </ol>
+      <aside class="contacts__office" aria-label="Адреса">
+        <h3 class="contacts__office-title">Офіс і самовивіз</h3>
+        <address class="contacts__address">
+          {ADDRESS.postal}, {ADDRESS.city},<br />{ADDRESS.street}
+        </address>
+        <p class="contacts__hours">Графік і самовивіз: за попередньою домовленістю.</p>
+        <div class="contacts__dealers">
+          <p>Дилерам: умови співпраці та договір надішлемо на запит.</p>
+          <a class="tlink" href={mailto("Співпраця з дилером", DEALER_BODY)}>Написати про співпрацю</a>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<style>
+  .contacts__grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-48); }
+  .dir { display: grid; }
+  .dir__row { display: grid; gap: var(--s-16); padding-block: var(--s-16) var(--s-32); }
+  .dir__body { display: grid; gap: var(--s-12); }
+  .dir__name { font-size: var(--fs-h3); }
+  .dir__note { color: var(--color-text-2); font-size: var(--fs-16); }
+  .dir__items { display: flex; flex-wrap: wrap; gap: 0 var(--s-32); }
+  .dir__items li { display: flex; align-items: center; }
+  .dir__dial, .dir__mail { display: inline-flex; align-items: center; min-height: var(--touch); color: var(--color-text); }
+  .dir__dial .num { font-size: var(--fs-24); }
+  .dir__dial--main .num { font-size: var(--fs-number); }
+  .dir__mail { font-family: var(--font-display); font-weight: 600; font-size: var(--fs-24); overflow-wrap: anywhere; }
+  .dir__mail-item { flex-wrap: wrap; gap: var(--s-12); }
+  .dir__mail-note { color: var(--color-text-2); font-size: var(--fs-14); }
+
+  .contacts__office { display: grid; gap: var(--s-16); align-content: start; padding: var(--s-32) var(--s-24); background: var(--color-surface); border-top: var(--line-w) solid var(--color-field); }
+  .contacts__office-title { font-size: var(--fs-24); }
+  .contacts__address { font-style: normal; font-size: var(--fs-18); font-weight: 500; }
+  .contacts__hours { color: var(--color-text-2); font-size: var(--fs-16); }
+  .contacts__dealers { display: grid; gap: var(--s-8); justify-items: start; margin-top: var(--s-16); padding-top: var(--s-16); border-top: var(--hair) solid var(--color-line); font-size: var(--fs-16); }
+
+  @media (min-width: 768px) {
+    .dir__body { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: start; }
+    .dir__head { grid-column: 1 / span 4; padding-top: var(--s-12); }
+    .dir__items { grid-column: 5 / span 8; }
+  }
+  @media (min-width: 1024px) {
+    .contacts__grid { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: start; }
+    .dir { grid-column: 1 / span 8; }
+    .contacts__office { grid-column: 9 / span 4; padding: var(--s-40) var(--s-32); position: sticky; top: calc(var(--header-h) + var(--s-24)); }
+    .dir__body { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+    .dir__head { grid-column: 1 / span 3; }
+    .dir__items { grid-column: 4 / span 5; }
+  }
+</style>

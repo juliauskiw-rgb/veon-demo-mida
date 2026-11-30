@@ -1,0 +1,41 @@
+---
+import "../styles/tokens.css";
+import "../styles/fonts.css";
+import "../styles/global.css";
+import "../styles/site.css";
+import displayFont from "../assets/fonts/science-gothic-cyrillic.woff2?url";
+
+interface Props { lang: string; title: string; description: string; canonical?: string; mainRec?: string; }
+const { lang, title, description, canonical, mainRec } = Astro.props;
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <script is:inline>document.documentElement.classList.add("js")</script>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {canonical && <link rel="canonical" href={canonical} />}
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:locale" content="uk_UA" />
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#173F80" />
+    <link rel="icon" href="/favicon-32.jpg" type="image/jpeg" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.jpg" />
+    <link rel="preload" href={displayFont} as="font" type="font/woff2" crossorigin />
+    <slot name="head" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">{lang.startsWith("uk") ? "До змісту" : lang.startsWith("ru") ? "К содержанию" : "Skip to content"}</a>
+    <slot name="header" />
+    <main id="main" data-rec={mainRec} tabindex="-1"><slot /></main>
+    <slot name="footer" />
+    <slot name="after" />
+    <script src="../scripts/reveal.ts"></script>
+  </body>
+</html>
+<style is:global>
+  html, body { overflow-x: clip; }
+</style>

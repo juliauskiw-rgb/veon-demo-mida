@@ -1,0 +1,100 @@
+---
+import { Picture } from "astro:assets";
+import type { ImageMetadata } from "astro";
+import SectionHead from "./SectionHead.astro";
+import FutureLink from "./FutureLink.astro";
+import Placeholder from "./Placeholder.astro";
+import { NOTE, PHONES, mailto } from "../data/site";
+import midas from "../assets/img/midas-6-12.png";
+import mini from "../assets/img/midas-6-12-mini.jpg";
+import ek1t from "../assets/img/midas-ek1t.jpg";
+import pc from "../assets/img/midas-6-12-pc.png";
+import cardio from "../assets/img/cardio.jpg";
+
+interface Model { name: string; kind: string; img?: ImageMetadata; }
+const models: Model[] = [
+  { name: "МІДАС 6/12 MINI", kind: "Електрокардіограф", img: mini },
+  { name: "МІДАС ЕК1Т", kind: "Електрокардіограф", img: ek1t },
+  { name: "МІДАС 6/12 PC", kind: "Електрокардіограф", img: pc },
+  { name: "CARDIO", kind: "Комп'ютерна ЕКГ-система КАРДІО", img: cardio },
+  { name: "КАРДІО-РЕО", kind: "Реовазографічний комплекс" },
+];
+const specs = ["12-канальний", "Вбудований алгоритм інтерпретації ЕКГ", "Алфавітно-цифрова клавіатура", "Вбудований дисплей"];
+---
+<section id="own" class="own section" aria-labelledby="own-title">
+  <div class="container">
+    <SectionHead id="own-title" title="Власні розробки MIDA" lead="Апарати, які компанія розробляє сама: від портативного електрокардіографа до комп'ютерних систем." />
+
+    <article class="own__lead" aria-labelledby="own-midas">
+      <figure class="own__photo">
+        <Picture src={midas} formats={["avif", "webp"]} fallbackFormat="webp" widths={[360, 560, 720, 1000]} sizes="(min-width: 1024px) 680px, 90vw" alt="Електрокардіограф МІДАС 6/12" loading="lazy" decoding="async" />
+      </figure>
+      <div class="own__spec">
+        <h3 id="own-midas" class="own__name">МІДАС 6/12</h3>
+        <p class="own__desc">Електрокардіограф, виготовлений з використанням сучасних цифрових технологій і комплектуючих, з урахуванням рекомендацій і потреб практикуючих лікарів.</p>
+        <ul class="own__list">
+          {specs.map((s) => <li>{s}</li>)}
+          <li>Гарантійний і післягарантійний сервіс MIDA</li>
+        </ul>
+        <div class="own__actions">
+          <a class="btn" href={mailto("Запит ціни: МІДАС 6/12")}>Запит ціни</a>
+          <a class="tlink" href={`tel:${PHONES.equipment.tel}`}><span class="num own__tel">{PHONES.equipment.display}</span></a>
+        </div>
+      </div>
+    </article>
+
+    <div class="own__rail" role="region" aria-label="Інші моделі MIDA" tabindex="0">
+      <ul class="own__models">
+        {models.map((m) => (
+          <li class="model">
+            <div class="model__photo">
+              {m.img
+                ? <Picture src={m.img} formats={["avif", "webp"]} fallbackFormat="webp" widths={[240, 360, 480]} sizes="(min-width: 1024px) 230px, 70vw" alt={m.name} loading="lazy" decoding="async" />
+                : <Placeholder label="зображення клієнта" />}
+            </div>
+            <h3 class="model__name">{m.name}</h3>
+            <p class="model__kind">{m.kind}</p>
+            <div class="model__actions">
+              <a class="tlink" href={mailto(`Запит ціни: ${m.name}`)}>Запит ціни</a>
+              <FutureLink note={NOTE} class="model__more">Детальніше</FutureLink>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .own__lead { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-32); }
+  .own__photo :global(img) { width: 100%; height: auto; }
+  .own__spec { display: grid; gap: var(--s-24); align-content: start; }
+  .own__name { font-size: var(--fs-h2); font-stretch: 108%; }
+  .own__desc { color: var(--color-text-2); max-width: 52ch; }
+  .own__list { display: grid; border-top: var(--hair) solid var(--color-line); }
+  .own__list li { padding-block: var(--s-12); border-bottom: var(--hair) solid var(--color-line); font-weight: 500; }
+  .own__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-16) var(--s-32); }
+  .own__tel { font-size: var(--fs-24); }
+
+  .own__rail { margin-top: var(--s-64); overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; padding-bottom: var(--s-16); scrollbar-width: thin; scrollbar-color: var(--color-line) transparent; }
+  .own__models { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(15rem, 72%); gap: var(--gutter); }
+  .model { display: grid; gap: var(--s-8); align-content: start; scroll-snap-align: start; padding-top: var(--s-16); border-top: var(--line-w) solid var(--color-text); }
+  .model__photo { display: grid; place-items: center; aspect-ratio: 4 / 3; margin-bottom: var(--s-8); background: var(--color-bg); border: var(--hair) solid var(--color-line); border-radius: var(--radius); overflow: hidden; }
+  .model__photo :global(picture) { display: contents; }
+  .model__photo :global(img) { width: 100%; height: 100%; object-fit: contain; padding: var(--s-16); }
+  .model__name { font-size: var(--fs-24); font-stretch: 88%; }
+  .model__kind { color: var(--color-text-2); font-size: var(--fs-16); }
+  .model__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-8) var(--s-24); margin-top: var(--s-8); font-size: var(--fs-16); }
+  .model__actions :global(.model__more) { color: var(--color-text-2); min-height: var(--s-40); }
+
+  @media (min-width: 768px) {
+    .own__models { grid-auto-columns: minmax(14rem, 40%); }
+  }
+  @media (min-width: 1024px) {
+    .own__lead { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: center; }
+    .own__photo { grid-column: 1 / span 7; }
+    .own__spec { grid-column: 8 / span 5; }
+    .own__rail { overflow: visible; padding-bottom: 0; }
+    .own__models { grid-auto-flow: row; grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  }
+</style>

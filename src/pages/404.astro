@@ -1,0 +1,27 @@
+---
+import Base from "../layouts/Base.astro";
+import Isoline from "../components/Isoline.astro";
+import { PHONES } from "../data/site";
+---
+<Base lang="uk" title="Сторінку не знайдено — MIDA" description="Сторінку не знайдено.">
+  <section class="nf on-field">
+    <div class="container nf__inner">
+      <a class="nf__logo" href="/"><img src="/mida-logo-white.png" width="300" height="46" alt="MIDA — на головну" /></a>
+      <h1>Сторінку не знайдено</h1>
+      <p>Запис обірвався. Поверніться на головну або зателефонуйте у відділ обладнання.</p>
+      <div class="nf__actions">
+        <a class="btn btn--light" href="/">На головну</a>
+        <a class="tlink" href={`tel:${PHONES.equipment.tel}`}><span class="num">{PHONES.equipment.display}</span></a>
+      </div>
+      <Isoline variant="signal" />
+    </div>
+  </section>
+</Base>
+<style>
+  .nf { min-height: 100svh; display: grid; align-items: center; padding-block: var(--s-64); }
+  .nf__inner { display: grid; gap: var(--s-24); justify-items: start; }
+  .nf__logo img { height: var(--s-40); width: auto; }
+  .nf h1 { font-size: var(--fs-h1); font-stretch: 78%; text-wrap: balance; }
+  .nf p { color: var(--color-on-field-2); max-width: 46ch; }
+  .nf__actions { display: flex; flex-wrap: wrap; gap: var(--s-24); align-items: center; }
+</style>

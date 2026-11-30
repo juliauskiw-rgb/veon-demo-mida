@@ -1,0 +1,39 @@
+---
+import { PHONES, mailto } from "../data/site";
+---
+<nav class="bar" data-rec="W-R006" aria-label="Швидкий зв'язок">
+  <a href={`tel:${PHONES.equipment.tel}`}>
+    <svg viewBox="0 0 24 20" aria-hidden="true" focusable="false"><path d="M0 19 H6 V1 H18 V19 H24" /></svg>
+    <span>Обладнання</span>
+  </a>
+  <a href={`tel:${PHONES.consumables.tel}`}>
+    <svg viewBox="0 0 24 20" aria-hidden="true" focusable="false"><path d="M0 19 H6 V1 H18 V19 H24" /></svg>
+    <span>Витратні</span>
+  </a>
+  <a href={mailto("Запит ціни")}>
+    <svg viewBox="0 0 24 20" aria-hidden="true" focusable="false"><path d="M0 19 H6 V1 H18 V19 H24" /></svg>
+    <span>Лист</span>
+  </a>
+</nav>
+
+<style>
+  .bar {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    background: var(--color-bg); border-top: var(--hair) solid var(--color-line);
+  }
+  .bar a {
+    display: grid; place-items: center; align-content: center; gap: var(--s-4);
+    height: var(--bar-h); color: var(--color-text); text-decoration: none;
+    font-size: var(--fs-14); font-weight: 600;
+    transition: background-color var(--dur-fast) var(--ease-out);
+  }
+  .bar a + a { border-left: var(--hair) solid var(--color-line); }
+  .bar a:hover { background: var(--color-surface); }
+  .bar a:active { background: var(--color-surface); transform: translateY(1px); }
+  .bar a:focus-visible { outline-offset: -3px; }
+  .bar svg { width: var(--s-24); height: var(--s-16); }
+  .bar path { fill: none; stroke: var(--color-action); stroke-width: var(--line-w); vector-effect: non-scaling-stroke; }
+  @media (min-width: 1180px) { .bar { display: none; } }
+</style>

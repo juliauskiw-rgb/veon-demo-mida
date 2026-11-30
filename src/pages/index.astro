@@ -1,0 +1,50 @@
+---
+import Base from "../layouts/Base.astro";
+import Header from "../components/Header.astro";
+import Hero from "../components/Hero.astro";
+import Tasks from "../components/Tasks.astro";
+import Diagnostics from "../components/Diagnostics.astro";
+import Own from "../components/Own.astro";
+import Experience from "../components/Experience.astro";
+import Service from "../components/Service.astro";
+import Consumables from "../components/Consumables.astro";
+import Contacts from "../components/Contacts.astro";
+import Footer from "../components/Footer.astro";
+import BottomBar from "../components/BottomBar.astro";
+import { PHONES, EMAIL, ADDRESS } from "../data/site";
+
+const title = "Апаратура функціональної діагностики — MIDA, Київ | ЕКГ, Холтер, спірометри";
+const description = "Розробка і постачання апаратури функціональної діагностики з 1992 року: електрокардіографи, Холтер, спірометри, витратні матеріали, сервіс. Запит ціни — у відділі обладнання.";
+const h1 = "Розробляємо й постачаємо апаратуру функціональної діагностики з 1992 року";
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: "MIDA",
+  alternateName: "Медична інформаційно-діагностична апаратура",
+  foundingDate: "1992-12",
+  email: EMAIL,
+  address: { "@type": "PostalAddress", postalCode: ADDRESS.postal, addressLocality: "Київ", streetAddress: ADDRESS.street, addressCountry: "UA" },
+  contactPoint: [
+    { "@type": "ContactPoint", telephone: PHONES.equipment.tel, contactType: "sales", description: "Обладнання", availableLanguage: "uk" },
+    { "@type": "ContactPoint", telephone: PHONES.consumables.tel, contactType: "sales", description: "Витратні матеріали", availableLanguage: "uk" },
+    { "@type": "ContactPoint", telephone: PHONES.service.tel, contactType: "technical support", description: "Замовлення, відвантаження, ремонт, сервіс", availableLanguage: "uk" },
+  ],
+};
+---
+<Base lang="uk" title={title} description={description} mainRec="W-R002,W-R008">
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  <Header slot="header" />
+  <Hero h1={h1} />
+  <Tasks />
+  <Diagnostics />
+  <Own />
+  <Experience />
+  <Service />
+  <Consumables />
+  <Contacts />
+  <Footer slot="footer" />
+  <BottomBar slot="after" />
+</Base>
+
+<script src="../scripts/record.ts"></script>

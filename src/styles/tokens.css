@@ -1,0 +1,84 @@
+/* Hallmark · shape: router — channels-first index ending in a department directory · genre: modern-minimal · theme: custom · job: buy+hire · idea: "головна як ЕКГ-запис з апарата MIDA: ізолінія з калібрувальним імпульсом і відділи-відведення" · vibe: "точно, інженерно, спокійно, по-лікарськи впізнавано"
+ * paper: #FFFFFF / field #173F80 · accent: #44B0D9 (signal), action #2468CE · display: Science Gothic · body: Wix Madefor Text · hero: горизонт запису — синє поле з H1, ізолінія з імпульсом, MIDAS 6/12 стоїть на межі з білою стрічкою · nav: sticky blue bar, 5 anchors + catalogue (future) + equipment phone · footer: compact blue, four channels in one row + future pages · imagery: the product (client catalogue photos) · signature: біла стрічка з чотирма каналами-відділами і великими номерами
+ * axes: light/grotesk-technical/cool-chromatic-blue · surface: absolute · posture: committed · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: imagery (client photos are uneven), only the MIDAS 6/12 hero shot is cut out; others sit on white paper in uniform frames, КАРДІО-РЕО and реографи are captioned stand-ins */
+/* Hallmark · waive 7b · --color-bg: #FFFFFF in tokens.css · approved concept (design/concept.md §4 Look): the page is the white thermal paper MIDA itself supplies; the field blue #173F80 carries the tint */
+/* Hallmark · answer F4 · two filled recipes are one role on two surfaces: .btn on paper, .btn--light on the blue field (concept §8.11 Кнопки); each screen has one */
+/* Hallmark · answer 54 · each section is labelled by the <h2> rendered inside SectionHead.astro (static scan sees only the component tag) */
+/* Hallmark · answer 49 · two-line action buttons (label + phone number) wrap by design; the number itself is nowrap */
+/* Client design tokens: from design/concept.md (veon-concept: colors, fonts). Breakpoints (literal in media queries): 480 / 768 / 1024 / 1180. */
+:root {
+  /* palette — concept §8.3 */
+  --color-field: #173F80;        /* hero field, experience spread, header, footer */
+  --color-action: #2468CE;       /* buttons, links on light, focus on light */
+  --color-signal: #44B0D9;       /* isoline, impulse, timeline marks — graphics only */
+  --color-focus-dark: #7FD0EE;   /* focus ring and small labels on blue */
+  --color-on-field-2: #D6E6F7;   /* secondary text on blue */
+  --color-bg: #FFFFFF;           /* thermal paper */
+  --color-surface: #EDF1F5;      /* service, panels */
+  --color-text: #0F1B2D;         /* ink */
+  --color-text-2: #4E5C6C;       /* secondary text */
+  --color-line: #C9D3DE;         /* dividers (decorative) */
+  --color-on-field: var(--color-bg);
+  --color-accent: var(--color-action);
+
+  /* type — Science Gothic (display) + Wix Madefor Text (body), self-hosted in src/styles/fonts.css */
+  --font-display: "Science Gothic", "Science Gothic Fallback", sans-serif;
+  --font-body: "Wix Madefor Text", "Wix Madefor Fallback", sans-serif;
+  --fs-14: 0.875rem;
+  --fs-16: 1rem;
+  --fs-18: 1.125rem;
+  --fs-24: 1.5rem;
+  --fs-32: 2rem;
+  --fs-h1: clamp(2.125rem, 1.52rem + 2.48vw, 3.75rem);   /* 34 → 60 */
+  --fs-h2: clamp(2rem, 1.45rem + 2.2vw, 3.25rem);       /* 32 → 52 */
+  --fs-h3: clamp(1.375rem, 1.2rem + 0.6vw, 1.75rem);     /* 22 → 28 */
+  --fs-number: clamp(1.5rem, 0.9rem + 2.6vw, 2.5rem);    /* 24 → 40 */
+  --fs-number-s: clamp(1.25rem, 0.7rem + 2.5vw, 1.5rem); /* 20 → 24 */
+  --fs-index: clamp(1.25rem, 0.95rem + 1.2vw, 2rem);     /* 20 → 32 */
+  --wdth-narrow: 75;
+  --wdth-wide: 108;
+  --lh-tight: 1.07;
+  --lh-head: 1.15;
+  --lh-text: 1.55;
+  --measure: 68ch;
+
+  /* grid and rhythm — 8 px step, 40 px "big cell" */
+  --s-4: 0.25rem;
+  --s-8: 0.5rem;
+  --s-12: 0.75rem;
+  --s-16: 1rem;
+  --s-20: 1.25rem;
+  --s-24: 1.5rem;
+  --s-32: 2rem;
+  --s-40: 2.5rem;
+  --s-48: 3rem;
+  --s-56: 3.5rem;
+  --s-64: 4rem;
+  --s-80: 5rem;
+  --s-96: 6rem;
+  --s-128: 8rem;
+  --section-y: clamp(2.5rem, 1.7rem + 3.2vw, 4.5rem);   /* 40 → 72 */
+  --space: clamp(1.25rem, -1.07rem + 9.52vw, 7.5rem);   /* page side margin 20 → 120 */
+  --container: 1200px;
+  --gutter: 1.5rem;
+  --header-h: 4rem;
+  --bar-h: 4rem;
+  --radius: 4px;
+  --line-w: 2px;
+  --hair: 1px;
+  --touch: 3.5rem;
+  --impulse-w: 0.75rem;
+  --impulse-h: 1.25rem;
+
+  /* motion — concept §8.6 */
+  --ease-out: cubic-bezier(.2, .7, .2, 1);
+  --dur: 600ms;
+  --dur-record: 900ms;
+  --dur-channel: 500ms;
+  --dur-fast: 200ms;
+  --dur-press: 100ms;
+}
+@media (min-width: 1180px) {
+  :root { --header-h: 4.5rem; }
+}

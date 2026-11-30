@@ -1,0 +1,35 @@
+---
+// A future page that is not built in the demo yet (menu item, button, card, footer link).
+// Renders an inactive element with a short note instead of a link: never point it to the client's current site.
+// `note` is written in the project language, e.g. «Раздел в разработке» / «Розділ у розробці» / "Coming soon".
+interface Props { note: string; class?: string; }
+const { note, class: cls } = Astro.props;
+---
+<span class:list={["future-link", cls]} role="link" aria-disabled="true" tabindex="0">
+  <slot />
+  <span class="future-link__note" aria-hidden="true">{note}</span>
+  <span class="visually-hidden">({note})</span>
+</span>
+
+<script>
+  // Tap/click toggles the note (touch has no hover); the note is kept inside the viewport.
+  const links = Array.from(document.querySelectorAll<HTMLElement>(".future-link"));
+  const fit = (el: HTMLElement) => {
+    const note = el.querySelector<HTMLElement>(".future-link__note");
+    if (!note) return;
+    note.style.setProperty("--note-shift", "0px");
+    const r = note.getBoundingClientRect();
+    const m = 8, w = document.documentElement.clientWidth;
+    const shift = r.left < m ? m - r.left : r.right > w - m ? w - m - r.right : 0;
+    note.style.setProperty("--note-shift", `${Math.round(shift)}px`);
+  };
+  const close = (except?: HTMLElement) => links.forEach((l) => { if (l !== except) l.classList.remove("is-open"); });
+  links.forEach((l) => {
+    l.addEventListener("click", (e) => { e.stopPropagation(); close(l); l.classList.toggle("is-open"); fit(l); });
+    l.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); l.click(); } });
+    l.addEventListener("pointerenter", () => fit(l));
+    l.addEventListener("focus", () => fit(l));
+  });
+  document.addEventListener("click", () => close());
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") close(); });
+</script>
